@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Profil D · L'Épicurienne Discrète — Romanella Events</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+  :root {
+    --pierre: #9E9585;
+    --brun: #2C2416;
+    --creme: #F4F0E8;
+    --sable: #EAE6DC;
+    --doux: #7A7265;
+    --accent: #B5A898;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--sable);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--brun);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bandeau {
+    width: 100%;
+    background-color: var(--brun);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .page {
+    max-width: 680px;
+    width: 100%;
+    padding: 0 24px 60px;
+  }
+
+  .entete {
+    text-align: center;
+    padding: 48px 0 36px;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .profil-label {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--pierre);
+    margin-bottom: 16px;
+  }
+
+  .titre {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--brun);
+    margin-bottom: 10px;
+  }
+
+  .sous-titre {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--doux);
+    line-height: 1.6;
+  }
+
+  .ornement {
+    font-size: 28px;
+    color: var(--pierre);
+    opacity: 0.5;
+    margin: 28px 0 0;
+  }
+
+  .portrait {
+    margin: 40px 0 32px;
+    background: var(--creme);
+    border: 1px solid var(--accent);
+    padding: 32px;
+  }
+
+  .portrait-intro {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--doux);
+    margin-bottom: 18px;
+  }
+
+  .portrait p {
+    font-size: 15px;
+    line-height: 2;
+    color: #2C2416;
+    text-align: justify;
+  }
+
+  .portrait p + p { margin-top: 14px; }
+
+  .citation {
+    margin: 0 0 40px;
+    border-left: 3px solid var(--accent);
+    padding: 18px 24px;
+    background: var(--creme);
+  }
+
+  .citation p {
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--brun);
+  }
+
+  .section-titre {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--doux);
+    margin-bottom: 24px;
+    padding-top: 8px;
+    border-top: 1px solid var(--accent);
+  }
+
+  .chaises {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .chaise-card {
+    background: var(--creme);
+    border: 1px solid var(--accent);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .chaise-icone { font-size: 36px; margin-bottom: 10px; opacity: 0.7; }
+
+  .chaise-nom {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brun);
+    margin-bottom: 6px;
+  }
+
+  .chaise-desc {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--doux);
+    line-height: 1.5;
+  }
+
+  .chaise-role {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pierre);
+    margin-top: 8px;
+  }
+
+  .cta-bloc {
+    background: var(--brun);
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .cta-bloc p {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(244,240,232,0.6);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--brun);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 14px 32px;
+    margin-bottom: 16px;
+  }
+
+  .cta-contacts {
+    margin-top: 20px;
+    border-top: 1px solid rgba(181,168,152,0.2);
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .contact-item { text-align: center; }
+
+  .contact-label {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(181,168,152,0.8);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .contact-val {
+    font-size: 12px;
+    color: rgba(244,240,232,0.6);
+    text-decoration: none;
+  }
+
+  .footer {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+    padding: 24px;
+    font-size: 10px;
+    font-style: italic;
+    color: var(--doux);
+  }
+
+  .footer a { color: var(--pierre); text-decoration: none; }
+
+  @media (max-width: 500px) {
+    .titre { font-size: 32px; }
+    .chaises { grid-template-columns: 1fr; }
+    .cta-contacts { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bandeau">✦ &nbsp; Romanella Events · Location de chaises vintage · Provence &nbsp; ✦</div>
+
+<div class="page">
+
+  <div class="entete">
+    <p class="profil-label">✦ Profil D · Majorité de D ✦</p>
+    <h1 class="titre">L'Épicurienne<br/>Discrète</h1>
+    <p class="sous-titre">Vous fuyez l'ostentation mais vous avez le goût des belles choses —<br/>un paradoxe que vous assumez parfaitement.</p>
+    <div class="ornement">❧</div>
+  </div>
+
+  <div class="portrait">
+    <p class="portrait-intro">— &nbsp; Votre portrait</p>
+    <p>Vous n'avez pas besoin de l'approbation des autres pour savoir ce qui est beau. Votre fête ne sera pas grande — elle sera juste. Une table unique, des personnes choisies, une lumière exacte. Le contraire du spectacle, et pourtant quelque chose d'inoubliable.</p>
+    <p>Votre composition épurée parle de retenue et de raffinement. Les couleurs neutres ne sont pas un manque d'ambition — elles sont la preuve que vous savez ce que vous voulez, et que vous n'avez pas besoin de le crier.</p>
+  </div>
+
+  <div class="citation">
+    <p>« Le luxe véritable, c'est de n'avoir besoin de rien d'inutile — et de pouvoir se permettre ce qui compte vraiment. »</p>
+  </div>
+
+  <p class="section-titre">— &nbsp; Votre composition de chaises</p>
+
+  <div class="chaises">
+    <div class="chaise-card">
+      <div class="chaise-icone">🪑</div>
+      <div class="chaise-nom">Cézanne</div>
+      <div class="chaise-desc">Épurée, ligne bistrot sobre, intemporelle</div>
+      <div class="chaise-role">La pureté</div>
+    </div>
+    <div class="chaise-card">
+      <div class="chaise-icone">🎨</div>
+      <div class="chaise-nom">Couleurs neutres</div>
+      <div class="chaise-desc">Lin, ivoire, pierre — une palette de l'essentiel</div>
+      <div class="chaise-role">La cohérence</div>
+    </div>
+    <div class="chaise-card">
+      <div class="chaise-icone">✦</div>
+      <div class="chaise-nom">Table unique</div>
+      <div class="chaise-desc">Une seule table, parfaite — rien de trop, rien de moins</div>
+      <div class="chaise-role">Le geste juste</div>
+    </div>
+  </div>
+
+  <div class="cta-bloc">
+    <p>Cette composition vous correspond ? Contactez-nous pour vérifier les disponibilités à votre date et recevoir un devis personnalisé.</p>
+    <a class="cta-btn" href="mailto:frederique@romanellaevents.fr">Demander cette composition →</a>
+    <div class="cta-contacts">
+      <div class="contact-item">
+        <span class="contact-label">Margaux</span>
+        <a href="tel:0652178667" class="contact-val">06 52 17 86 67</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Frédérique</span>
+        <a href="tel:0613541037" class="contact-val">06 13 54 10 37</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <a href="mailto:frederique@romanellaevents.fr" class="contact-val">frederique@romanellaevents.fr</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <a href="https://www.instagram.com/romanella_location_chaises">@romanella_location_chaises</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.pinterest.fr/frederiquebergn/romanella/">Pinterest Romanella</a>
+  &nbsp;·&nbsp; © 2026 Romanella Events
+</div>
+
+</body>
+</html>
